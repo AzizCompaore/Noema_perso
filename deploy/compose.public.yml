@@ -1,0 +1,15 @@
+services:
+  proxy:
+    networks: [app, uriel_edge]
+    ports: !override
+      - 80:80
+      - 443:443
+    volumes: !override
+      - ./nginx.production.conf:/etc/nginx/conf.d/default.conf:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - /srv/noema/acme:/var/www/acme:ro
+
+networks:
+  uriel_edge:
+    external: true
+    name: uriel_edge
